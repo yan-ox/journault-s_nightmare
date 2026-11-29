@@ -75,6 +75,18 @@ let rec appart_bin (ab : 'a btree)(x: 'a): bool =
     |N(y, g, d) -> (x = y) || (x < y && appart_bin g x) || (x > y && appart_bin d x)
 
 (*R. 3-21*)
+let rec est_rech (ab : 'a btree): bool =
+    let rec forall(f: 'a -> bool)(ab : 'a btree): bool =
+        match ab with
+        |E -> true
+        |N(x, g, d) -> f x && (forall f g) && (forall f d) in
+    match ab with
+    |E -> true
+    |N(x, g, d) ->
+        forall (fun y -> y < x) g
+        && forall (fun y -> y >= x) d
+        && est_rech g && est_rech d
+
 (*R. 3-22*)
 (*R. 3-23s*)
 

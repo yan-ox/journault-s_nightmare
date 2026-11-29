@@ -88,7 +88,25 @@ let rec est_rech (ab : 'a btree): bool =
         && est_rech g && est_rech d
 
 (*R. 3-22*)
-(*R. 3-23s*)
+let est_abr2 (ab : int btree): bool =
+    let rec parcours (b: int btree) (inf: int) (sup: int): bool =
+        match b with
+        |N(x, g, d) -> (x <= inf) && (x >= sup) && (parcours g inf x) && (parcours d x sup)
+        |E -> true in
+    parcours ab min_int max_int
+
+(*R. 3-23*)
+exception Imparfait
+let est_parfait (ab : 'a btree): bool =
+    let rec aux (ab : 'a btree): int =
+        match ab with
+        |E -> 0
+        |N(_, g, d) -> begin let hg = aux g in if hg <> aux d then raise Imparfait else hg + 1 end in
+    try
+        ignore(aux ab);
+        true
+    with
+    |Imparfait -> false
 
 (*R.3-24*)
 let est_parfait (ab : 'a btree): bool =
@@ -98,6 +116,7 @@ let est_parfait (ab : 'a btree): bool =
                 if pg = pd then pg else -2
             |E -> prof
     in not (parfaux ab (-1) = -2)
+
 let ag = GN(1, [GN(2, [GN(4, [])]); GN(3, [])])
 let ab = N(1, N(2, N(4, E, E), E), N(3, E, E))
 let abp = N(1, N(2, E, E), N(3, E, E))

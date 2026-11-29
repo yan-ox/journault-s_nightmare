@@ -67,6 +67,17 @@ let largeurb (ab : 'a btree): 'a list =
             |N(x, g, d) -> Queue.push g q; Queue.push d q; largaux (Queue.pop q) (x :: l) q
             |E -> l
     in List.rev (largaux ab [] q)
+
+(*R. 3-20*)
+let rec appart_bin (ab : 'a btree)(x: 'a): bool =
+    match ab with
+    |E -> false
+    |N(y, g, d) -> (x = y) || (x < y && appart_bin g x) || (x > y && appart_bin d x)
+
+(*R. 3-21*)
+(*R. 3-22*)
+(*R. 3-23s*)
+
 (*R.3-24*)
 let est_parfait (ab : 'a btree): bool =
     let rec parfaux (ab : 'a btree) (prof : int): int =

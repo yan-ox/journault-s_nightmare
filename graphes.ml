@@ -76,6 +76,37 @@ let list_arc_mat (g: graphe_mat): (int * int) list =
     done;
     !l
 
+(*R. 6-8*)
+let mat_acces (g: graphe_mat): graphe_mat =
+    let n = Array.length g in
+    let acces = Array.init n (fun x -> Array.copy g.(x)) in
+    for k = 0 to n-1 do
+        for i = 0 to n-1 do 
+            for j = 0 to n-1 do 
+                acces.(i).(j) <- acces.(i).(j) || (acces.(i).(k) && acces.(k).(j))
+            done 
+        done 
+    done;
+    acces
+
+(*R. 6-9*)
+let roy_warshall (g: graphe_mat): bool array array =
+    let n = Array.length g in
+    let old = ref (Array.map Array.copy g) in
+    for i = 0 to (n-1) do !old.(i).(i) <- true done;
+    let cur = ref (Array.make_matrix n n false) in
+    for k = 0 to n-1 do
+        for i = 0 to n-1 do 
+            for j = 0 to n-1 do 
+                !cur.(i).(j) <- !old.(i).(j) || (!old.(i).(k) && !old.(k).(j))
+            done 
+        done;
+        let tmp = !old in
+        old := !cur;
+        cur := tmp
+    done; 
+    !old
+
 (*R.6-10*)
 let addf (a : int) (b : int): int=
     if a = -1 || b = -1 then
@@ -184,6 +215,12 @@ let est_connexe_no (g: graphe_adj): bool =
     done;
     (n = 0) || not (Array.mem true atraiter)
 
+(*R. 6-16*)
+let est_arbre (g: graphe_adj): bool =
+    let n = Array.length g in
+    let deuxm = Array.fold_left (fun acc l -> acc + List.length l) 0 g in
+    est_connexe_no g && deuxm = 2 * n - 2
+
 (*R.6-17*)
 let decomp_connexe_no (g: graphe_adj): int array =
     let n = Array.length g in
@@ -198,7 +235,29 @@ let decomp_connexe_no (g: graphe_adj): int array =
     done;
     connexe
 
-(*R.6-19*)
+(*R. 6-18*)
+exception NotBiparti
+let est_biparti (g: graphe_adj): bool =
+    let n = Array.length g in
+    let coloration : bool option array = Array.make n None in
+    let rec colorie_descendants (c: bool) (s: int) : unit =
+        match coloration.(s) with
+        |Some (b) -> if b <> c then raise NotBiparti
+        |None -> 
+            begin
+                coloration.(s) <- Some(c);
+                List.iter(fun x -> colorie_descendants (not c) x) g.(s);
+            end
+    in try
+        for i = 0 to n-1 do 
+            if coloration.(i) = None
+            then colorie_descendants false i
+        done;
+        true
+    with
+    | NotBiparti -> false
+
+(*R. 6-19*)
 exception Trouve of int
 let dist (g: graphe_adj)(i: int)(j: int): int =
     let n = Array.length g in
@@ -302,3 +361,13 @@ let g3 : graphe_mat_pond =
     [|3; -1; 4|];
     [|1; 6; -1|]
   |]
+
+let gb : graphe_mat =
+  [|
+    [|true; false; true; false|];  (* depuis 0 *)
+    [|false; true; false; true|];  (* depuis 1 *)
+    [|false; true; true; false|];  (* depuis 2 *)
+    [|true; false; false; true|]   (* depuis 3 *)
+  |]
+
+let () = assert(roy_warshall gb = mat_acces gb)

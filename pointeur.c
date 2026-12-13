@@ -78,10 +78,13 @@ liste_c n_premier(int n){
 //R.5-8
 void free_list(liste_c l){
     cell* p = l;
+    int cpt = 0;
     while (p != NULL){
         cell* temp = p->next;
         free(p);
         p = temp;
+        cpt ++;
+        assert(cpt < 20);
     }
 }
 //R.5-9
@@ -144,17 +147,28 @@ liste_c copy(liste_c l1){
 
 //R. 5-14
 void tronque_liste(liste_c*  pl1, int k){
-    cell* p = *pl1;
-    while(p->next != NULL && k > 0){
+    liste_c* p = pl1;
+    while(k > 0){
         k --;
-        p = p->next;
+        p = &((*p)->next);
     }
-    if(k == 0){
-        free_list(p->next);
-        p->next = NULL;
-    }
+    cell* to_delete = *p;
+    *p = NULL;
+    free_list(to_delete);
 }
+
 //R. 5-15
+void tronque_liste_mieux(liste_c*  pl1, int k){
+    liste_c* p = pl1;
+    while(*p != NULL && k > 0){
+        k --;
+        p = &((*p)->next);
+    }
+    if(p == NULL){return;}
+    cell* to_delete = *p;
+    *p = NULL;
+    free_list(to_delete);
+}
 
 void main(){
     liste_c l = n_premier(7);
@@ -170,6 +184,8 @@ void main(){
     affiche_list(l2);
     affiche_list(l3);
     tronque_liste(&l3, 4);
+    tronque_liste_mieux(&l3, 4);
+    affiche_list(l3);
     free_list(l);
     free_list(l2);
     printf("l2\n");

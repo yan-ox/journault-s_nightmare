@@ -77,11 +77,11 @@ liste_c n_premier(int n){
 }
 //R.5-8
 void free_list(liste_c l){
-    cell* c = l;
-    while (l != NULL){
-        c = l->next;
-        free(l);
-        l = c;
+    cell* p = l;
+    while (p != NULL){
+        cell* temp = p->next;
+        free(p);
+        p = temp;
     }
 }
 //R.5-9
@@ -115,18 +115,46 @@ int* tab_from_list(liste_c l){
     }
     return t;
 }
+
 //R.5-11
 liste_c list_fus(liste_c l1, liste_c l2){
-    cell* l3 = l2;
-    cell* c1 = l1;
-    while(c1 != NULL){
-        cell* c2 = create_cell(c1->val);
-        c2->next = l3;
-        l3 = c2;
-        c1 = c1->next;
+    cell* res = l2;
+    cell* p1 = l1;
+    while(p1 != NULL){
+        cell* new = create_cell(p1->val);
+        new->next = res;
+        res = new;
+        p1 = p1->next;
     }
-    return l3;
+    return res;
 }
+
+//R. 5-12
+liste_c miroir(liste_c l1){
+    return list_fus(l1, NULL); 
+}
+
+//R. 5-13
+liste_c copy(liste_c l1){
+    liste_c temp = miroir(l1);
+    liste_c lm = miroir(temp);
+    free_list(temp);
+    return lm;
+}
+
+//R. 5-14
+void tronque_liste(liste_c*  pl1, int k){
+    cell* p = *pl1;
+    while(p->next != NULL && k > 0){
+        k --;
+        p = p->next;
+    }
+    if(k == 0){
+        free_list(p->next);
+        p->next = NULL;
+    }
+}
+//R. 5-15
 
 void main(){
     liste_c l = n_premier(7);
@@ -134,11 +162,17 @@ void main(){
     int t[8] = {4, 5, 7, 86, 5, 3, 2, 98};
     liste_c l2 = list_from_tab(t, 8);
     affiche_list(l2);
+    affiche_list(miroir(l2));
+    affiche_list(copy(l2));
     affiche_list(l);
     liste_c l3 = list_fus(l, l2);
     affiche_list(l);
     affiche_list(l2);
     affiche_list(l3);
+    tronque_liste(&l3, 4);
     free_list(l);
     free_list(l2);
+    printf("l2\n");
+    free_list(l3);
+    printf("l3\n");
 }

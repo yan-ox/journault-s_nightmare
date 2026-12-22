@@ -170,6 +170,18 @@ void tronque_liste_mieux(liste_c*  pl1, int k){
     free_list(to_delete);
 }
 
+//R. 5-16
+liste_c aux(liste_c todo, liste_c res){
+    if(todo == NULL){return res;}
+    cell * reste = todo->next;
+    todo->next = res;
+    return aux(todo, reste);
+}
+
+void miroir(liste_c* pl){
+    *pl = aux(*pl, NULL);
+}
+
 void main(){
     liste_c l = n_premier(7);
     affiche_list(l);

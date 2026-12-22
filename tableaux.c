@@ -185,6 +185,27 @@ tableau ind_sous_seq(tableau t){
 }
 
 //R. 4-20
+tableau ind_sous_seq(tableau t){
+    int i_t = 1;
+    for(int i = 1; i < t.taille; i ++){
+        if(t.tab[i-1] > t.tab[i]){
+            i_t ++;
+        }
+    }
+    tableau res;
+    res.tab = malloc(i_t * sizeof(int));
+    res.taille = i_t;
+    i_t = 1;
+    res.tab[0] = 0;
+    for(int i = 1; i < t.taille; i ++){
+        if(t.tab[i-1] > t.tab[i]){
+            res.tab[i_t] = i;
+            i_t ++;
+        }
+    }
+    return res;
+}
+
 //R. 4-21
 
 //R.4-32

@@ -185,7 +185,7 @@ tableau ind_sous_seq(tableau t){
 }
 
 //R. 4-20
-tableau ind_sous_seq(tableau t){
+tableau ind_sous_seq2(tableau t){
     int i_t = 1;
     for(int i = 1; i < t.taille; i ++){
         if(t.tab[i-1] > t.tab[i]){
@@ -207,6 +207,42 @@ tableau ind_sous_seq(tableau t){
 }
 
 //R. 4-21
+tableau* sous_seq_inf_10(tableau t){
+    // à refaire jpp
+    int i_t = 1;
+    int cpt = t.tab[0];
+    int* temp = malloc(t.taille * sizeof(int));
+    temp[0] = 0;
+    for(int i = 1; i < t.taille; i ++){
+        cpt += t.tab[i];
+        if(cpt >= 10){
+            temp[i_t] = i;
+            i_t ++;
+            cpt = t.tab[i];
+        }
+    }
+    tableau* res = malloc(i_t * sizeof(tableau));
+    res->taille = i_t;
+    cpt = 0;
+    i_t = 0;
+    tableau compo;
+    compo.taille = temp[i_t + 1] - temp[i_t];
+    compo.tab = malloc(compo.taille * sizeof(int));
+    int i_c = 0;
+    for(int i = 0; i < t.taille; i ++){
+        cpt += t.tab[i];
+        if(cpt >= 10){
+            cpt = t.tab[i];
+            res[i_t] = compo;
+            compo.taille = temp[i_t + 1] - temp[i_t];
+            compo.tab = malloc(compo.taille * sizeof(int));
+            i_t ++;
+        }
+        compo.tab[i_c] = t.tab[i];
+        i_c ++;
+    }
+
+}
 
 //R.4-32
 bool dichotrec(tableau t, int g, int d, int p){

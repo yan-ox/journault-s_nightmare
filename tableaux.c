@@ -164,6 +164,29 @@ tableau fusion(tableau t1, tableau t2){
     }
     return tf;
 }
+
+//R. 4-19
+tableau ind_sous_seq(tableau t){
+    int* temp = malloc(t.taille * sizeof(int));
+    temp[0] = 0;
+    int i_t = 1;
+    for(int i = 1; i < t.taille; i ++){
+        if(t.tab[i-1] > t.tab[i]){
+            temp[i_t] = i;
+            i_t ++;
+        }
+    }
+    tableau res;
+    res.tab = malloc(i_t * sizeof(int));
+    res.taille = i_t;
+    for(int i = 0; i < i_t; i ++){res.tab[i] = temp[i];}
+    free(temp);
+    return res;
+}
+
+//R. 4-20
+//R. 4-21
+
 //R.4-32
 bool dichotrec(tableau t, int g, int d, int p){
     if(g >= d){

@@ -329,6 +329,23 @@ let rec prod_apply (l1: 'a list)(l2: 'b list)(f: 'a -> 'b -> unit): unit =
 let prod_apply (l1: 'a list)(l2: 'b list)(f: 'a -> 'b -> unit): unit =
   List.iter (fun a -> List.iter (f a) l2) l1
 
+(*R. 1-27*)
+let make_prod (l1: 'a list)(l2: 'b list): ('a * 'b) list=
+  let sl = ref [] in
+  List.iter (fun x -> List.iter (fun y -> sl := (x, y) :: !sl) l2) l1;
+  !sl
+
+(*R. 1-28*)
+let rec make_prod2 (l1: 'a list)(l2: 'b list): ('a * 'b) list=
+  let rec aux (x: 'a)(l: 'b list): ('a * 'b) list =
+    match l with
+    |y :: tl -> (x, y) :: aux x tl
+    |_ -> [] in
+  match l1 with
+  |x :: tl -> aux x l2 @ make_prod2 tl l2
+  |_ -> []
+
+
 
 (*tests*)
 let test0 = 3 :: 4 :: 67 :: 32 :: 90 :: 42 :: []
